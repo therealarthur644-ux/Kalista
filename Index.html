@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kalista 💗</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #000000, #1a1a1a, #ffd6e7);
+    color: white;
+    text-align: center;
+}
+
+section {
+    padding: 60px 20px;
+}
+
+h1, h2 {
+    color: #ff8fc4;
+}
+
+.counter {
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+input[type="file"] {
+    margin-top: 20px;
+    color: white;
+}
+
+.gallery img {
+    width: 80%;
+    max-width: 280px;
+    border-radius: 20px;
+    margin: 15px;
+    box-shadow: 0 0 20px rgba(255,143,196,0.6);
+}
+
+button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #ff6fa5;
+    color: white;
+}
+
+#noBtn {
+    background: #333;
+    color: white;
+    position: relative;
+}
+
+.hidden {
+    display: none;
+}
+
+.cat {
+    font-size: 60px;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+<h1>Kalista Belle Wright 🌸</h1>
+<h2>We have been together for:</h2>
+<div class="counter" id="counter"></div>
+</section>
+
+<section>
+<h2>Our Favorite Photos 📸</h2>
+<input type="file" accept="image/*" multiple onchange="loadPhotos(event)">
+<div class="gallery" id="gallery"></div>
+</section>
+
+<section>
+<h2>My Favorite Moments ✨</h2>
+<p>• The first time you smiled at me.</p>
+<p>• The way you look at me when you're happy.</p>
+<p>• Every little moment that feels like home.</p>
+</section>
+
+<section>
+<h2>Kalista...</h2>
+<p>
+I know we argued over something small.  
+But I hurt you, and that matters.  
+
+You mean more to me than my pride.  
+More than being right.  
+
+I love you deeply.  
+And I am truly sorry.  
+
+I promise to grow, to listen better, and to protect your heart.
+</p>
+
+<h2>Will you forgive me?</h2>
+
+<button id="yesBtn" onclick="forgive()">Yes 💗</button>
+<button id="noBtn" onclick="escape()">No 🖤</button>
+
+<div id="result" class="hidden"></div>
+</section>
+
+<script>
+// Counter
+const startDate = new Date("2025-11-10T00:00:00");
+const counter = document.getElementById("counter");
+
+function updateCounter() {
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    counter.innerHTML = days + " days, " + hours + " hours, " + minutes + " minutes, " + seconds + " seconds";
+}
+
+setInterval(updateCounter, 1000);
+updateCounter();
+
+// Load photos from gallery
+function loadPhotos(event) {
+    const gallery = document.getElementById("gallery");
+    gallery.innerHTML = "";
+    for (let file of event.target.files) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            gallery.appendChild(img);
+        }
+        reader.readAsDataURL(file);
+    }
+}
+
+// No button escape
+let escapeCount = 0;
+
+function escape() {
+    const btn = document.getElementById("noBtn");
+
+    if (escapeCount < 3) {
+        btn.style.position = "absolute";
+        btn.style.top = Math.random() * 300 + "px";
+        btn.style.left = Math.random() * 300 + "px";
+        escapeCount++;
+    } else {
+        document.getElementById("result").classList.remove("hidden");
+        document.getElementById("result").innerHTML =
+        "<div class='cat'>😿</div><p>The kitty is sad... but I’ll keep loving you.</p>";
+    }
+}
+
+// Yes button
+function forgive() {
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("result").innerHTML =
+    "<div class='cat'>🐱💕🐱</div><p>Thank you for choosing us again. I promise to do better.</p>";
+}
+</script>
+
+</body>
+</html>
